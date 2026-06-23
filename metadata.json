@@ -1,0 +1,6 @@
+{
+  "name": "GOOOL - Elite Football & Sports Platform",
+  "description": "Premium professional football platform with Live Match Centers, custom Round-Robin & Knockout Tournament Builders, comprehensive squads, interactive SVG stats, and advanced AI predictions, game-by-game scouting reports, and news summaries driven by Gemini.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

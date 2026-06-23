@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Tajawal", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030805;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030805;
+}
+::-webkit-scrollbar-thumb {
+  background: #10b98155;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981a6;
+}
+
+/* Glowing text and animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.55);
+    border-color: rgba(16, 185, 129, 0.9);
+  }
+}
+
+.live-glow-card {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Animated static scanlines for live broadcast screen */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Premium Mobile responsive navigation rail spacing adjustments */
+#navigation-rail {
+  display: block !important; /* Make sure it shows on mobile */
+  overflow-x: auto !important;
+  scrollbar-width: none !important; /* hide default scrollbar on Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+
+#navigation-rail::-webkit-scrollbar {
+  display: none !important; /* hide default scrollbar on Chrome/Safari */
+}
+
+#navigation-rail > div {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  #navigation-rail {
+    top: 56px !important; /* sticky adjustment for smaller bars */
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    background-color: rgba(4, 15, 8, 0.95) !important;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.15) !important;
+  }
+  
+  #navigation-rail button {
+    font-size: 10px !important;
+    padding: 0.35rem 0.6rem !important;
+    gap: 0.25rem !important;
+    margin-left: 0.15rem !important;
+    margin-right: 0.15rem !important;
+    border-radius: 0.5rem !important;
+    flex-shrink: 0 !important;
+    letter-spacing: -0.01em !important;
+  }
+  
+  #navigation-rail button svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
